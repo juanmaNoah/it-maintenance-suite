@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title> IT System Maintenance & Automation Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2><i class="fa-solid fa-terminal"></i>IT Automation & System Care Suite</h2>
+        <span class="user-badge">Herramienta de Mantenimiento Preventivo</span>
+    </header>
+
+    <main class="container">
+        
+        <section class="card controls-section">
+            <h3><i class="fa-solid fa-gears"></i> Scripts de Automatización</h3>
+            
+            <div class="action-buttons">
+                <button class="btn-action" onclick="runScript('cleanup')">
+                    <i class="fa-solid fa-broom"></i>
+                    <div>
+                        <strong>Limpieza de Temporales</strong>
+                        <small>Purga de %temp%, caché y logs de sistema</small>
+                    </div>
+                </button>
+
+                <button class="btn-action" onclick="runScript('network')">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <div>
+                        <strong>Diagnóstico de Red</strong>
+                        <small>Test de Gateway, DNS, IP y traza WAN</small>
+                    </div>
+                </button>
+
+                <button class="btn-action" onclick="runScript('services')">
+                    <i class="fa-solid fa-rotate"></i>
+                    <div>
+                        <strong>Reiniciar Servicios Críticos</strong>
+                        <small>Reset de Spooler, DHCP y DNS Client</small>
+                    </div>
+                </button>
+
+                <button class="btn-action" onclick="runScript('fullMaint')">
+                    <i class="fa-solid fa-bolt"></i>
+                    <div>
+                        <strong>Mantenimiento Completo</strong>
+                        <small>Ejecuta la secuencia de tareas integrales</small>
+                    </div>
+                </button>
+            </div>
+
+            <div class="report-area">
+                <button id="btn-download" class="btn-primary" onclick="downloadReport()" disabled>
+                    <i class="fa-solid fa-file-arrow-down"></i> Descargar Reporte (.txt)
+                </button>
+            </div>
+        </section>
+
+        <section class="card terminal-section">
+            <div class="terminal-header">
+                <span><i class="fa-solid fa-code"></i> PowerShell Host Output — v2.4</span>
+                <button class="btn-clear" onclick="clearTerminal()" title="Limpiar Consola"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+            <div id="terminal" class="terminal-body">
+                <p class="term-line info">[INIT] Sistema de mantenimiento listo. Seleccione una rutina para comenzar...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
